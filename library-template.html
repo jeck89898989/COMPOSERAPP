@@ -1,0 +1,89 @@
+<div class="library-header">
+    <h2>Progression Library</h2>
+    <div class="library-filters">
+        <div class="filter-section">
+            <h4>Search</h4>
+            <input type="text" id="searchInput" placeholder="Search by ID, title, key, effect...">
+        </div>
+        <div class="filter-section">
+            <h4>Key</h4>
+            <select id="filterKey">
+                <option value="">All Keys</option>
+                <option value="C">C Major</option>
+                <option value="G">G Major</option>
+                <option value="D">D Major</option>
+                <option value="A">A Major</option>
+                <option value="E">E Major</option>
+                <option value="F">F Major</option>
+                <option value="Am">A Minor</option>
+                <option value="Em">E Minor</option>
+                <option value="Dm">D Minor</option>
+            </select>
+        </div>
+        <div class="filter-section">
+            <h4>Effect Group</h4>
+            <select id="filterEffect">
+                <option value="">All Effects</option>
+                <option value="Basic">Basic</option>
+                <option value="Modal Color">Modal Color</option>
+                <option value="Voice Leading">Voice Leading</option>
+                <option value="Strengthened Dominance">Strengthened Dominance</option>
+                <option value="Cycle of 5ths">Cycle of 5ths</option>
+                <option value="Chromatic Mediants">Chromatic Mediants</option>
+                <option value="Borrowed Chords">Borrowed Chords</option>
+            </select>
+        </div>
+        <div class="filter-section">
+            <h4>Practice Status</h4>
+            <select id="filterStatus">
+                <option value="">All Status</option>
+                <option value="Not started">Not Started</option>
+                <option value="Learning">Learning</option>
+                <option value="Practicing">Practicing</option>
+                <option value="Refining">Refining</option>
+                <option value="Performance ready">Performance Ready</option>
+            </select>
+        </div>
+        <div class="filter-section">
+            <h4>Memory</h4>
+            <select id="filterMemory">
+                <option value="">All</option>
+                <option value="true">Memorized</option>
+                <option value="false">Not Memorized</option>
+            </select>
+        </div>
+    </div>
+</div>
+<details class="help-section">
+    <summary>How to Use the Library</summary>
+    <div class="help-guide">
+        <h4>Purpose</h4>
+        <p>The <strong>Library</strong> is the central hub for all your saved compositions and ideas. Here you can browse, search, and manage your musical catalog.</p>
+        
+        <h4>Searching and Filtering</h4>
+        <p>Use the controls at the top to find what you're looking for:</p>
+        <ul>
+            <li><strong>Search:</strong> A powerful keyword search that looks at titles, IDs, keys, effects, tags, and notes.</li>
+            <li><strong>Filters:</strong> Narrow down your results by Key, Effect Group, Practice Status, or whether it's been Memorized.</li>
+        </ul>
+        
+        <h4>Understanding the Progression Card</h4>
+        <p>Each card is a detailed snapshot of your composition:</p>
+        <ul>
+            <li><strong>ID & Filename:</strong> The unique ID (e.g., `2024-001`) and a descriptive working filename are automatically generated.</li>
+            <li><strong>Versioning:</strong> The `v0.1` badge tracks the piece's evolution. New versions are created when you make significant changes.</li>
+            <li><strong>Metadata:</strong> All the musical and guitar-specific details you entered are neatly organized for quick reference.</li>
+        </ul>
+        
+        <h4>Actions</h4>
+        <ul>
+            <li><strong>Edit:</strong> Modify the details of this progression. <em>(Note: Editing is planned for a future update).</em></li>
+            <li><strong>Practice:</strong> Load this progression directly into the <strong>Practice</strong> tab.</li>
+            <li><strong>Version History:</strong> View a timeline of all previous versions of this piece.</li>
+            <li><strong>Create New Version:</strong> Evolve your idea. This creates a new, linked version where you can log changes, reharmonize, or alter the form without losing the original.</li>
+            <li><strong>Mark Memorized:</strong> Toggle the memorization status.</li>
+            <li><strong>Delete:</strong> Permanently remove the progression.</li>
+        </ul>
+    </div>
+</details>
+<div id="libraryGrid" class="library-grid"></div>

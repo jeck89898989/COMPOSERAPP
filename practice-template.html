@@ -1,0 +1,79 @@
+<div class="practice-header">
+    <h2>Practice Mode</h2>
+    <select id="practiceSelect">
+        <option value="">Select a progression to practice</option>
+    </select>
+</div>
+
+<details class="help-section">
+    <summary>How to Use Practice Mode</summary>
+    <div class="help-guide">
+        <h4>Purpose</h4>
+        <p><strong>Practice Mode</strong> is an interactive tool designed for focused, effective practice sessions. It combines a metronome, chord display, and progress tracking to help you master your compositions.</p>
+        
+        <h4>Getting Started</h4>
+        <p>Use the dropdown menu at the top to select a progression from your library. The practice interface will then appear.</p>
+        
+        <h4>Controls & Options</h4>
+        <ul>
+            <li><strong>Play/Pause/Reset:</strong> Standard playback controls. Play starts the metronome and the chord progression.</li>
+            <li><strong>Tempo Slider:</strong> Adjust the playback speed in BPM. This is great for starting slow and gradually increasing the tempo.</li>
+            <li><strong>Hide Chords:</strong> A powerful memorization tool. When checked, the chord names will be hidden, forcing you to rely on your memory.</li>
+            <li><strong>Loop Mode:</strong> Keep the progression repeating. Ideal for drilling a specific section.</li>
+        </ul>
+        
+        <h4>Practice Checklist</h4>
+        <p>Before saving, use the checklist to ensure you've had a well-rounded practice session:</p>
+        <ul>
+            <li><strong>Warmup in key:</strong> Did you warm up with scales/arpeggios in the piece's key?</li>
+            <li><strong>Slow loop with counting:</strong> Did you play it slowly while counting out loud to internalize the rhythm?</li>
+            <li><strong>10x hard bar:</strong> Did you isolate and repeat the most difficult bar or transition?</li>
+            <li><strong>Tempo ramp:</strong> Did you gradually increase the speed?</li>
+            <li><strong>One take recorded:</strong> Did you record yourself playing it through once?</li>
+            <li><strong>Transposed once:</strong> Did you try playing it in a different key?</li>
+            <li><strong>Catalog updated:</strong> Have you updated the piece's status in the library if needed?</li>
+        </ul>
+        <p>When you're done, click <strong>Save Session</strong> to log your practice time and notes. This updates your stats on the <strong>Progress</strong> page.</p>
+    </div>
+</details>
+
+<div id="practiceContent" class="practice-content" style="display: none;">
+    <div class="practice-controls">
+        <button id="playBtn" class="control-btn">▶ Play</button>
+        <button id="pauseBtn" class="control-btn">⏸ Pause</button>
+        <button id="resetBtn" class="control-btn">⏹ Reset</button>
+        <div class="tempo-control">
+            <label>Tempo: <span id="currentTempo">120</span> BPM</label>
+            <input type="range" id="tempoSlider" min="60" max="200" value="120">
+        </div>
+    </div>
+
+    <div class="practice-options">
+        <label class="checkbox-label">
+            <input type="checkbox" id="hideChords"> Hide chords (memorization mode)
+        </label>
+        <label class="checkbox-label">
+            <input type="checkbox" id="loopMode"> Loop progression
+        </label>
+    </div>
+
+    <div class="chord-display" id="chordDisplay"></div>
+    
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div id="practiceChecklistContainer" class="checklist-container" style="display: none;">
+        <h3>Practice Checklist</h3>
+        <ul id="practiceChecklist" class="checklist">
+            <li><input type="checkbox" data-check="warmup"> Warmup in key</li>
+            <li><input type="checkbox" data-check="slow-loop"> Slow loop with counting</li>
+            <li><input type="checkbox" data-check="hard-bar"> 10× hard bar</li>
+            <li><input type="checkbox" data-check="tempo-ramp"> Tempo ramp</li>
+            <li><input type="checkbox" data-check="one-take"> One take recorded</li>
+            <li><input type="checkbox" data-check="transpose"> Transposed once</li>
+            <li><input type="checkbox" data-check="catalog"> Catalog updated</li>
+        </ul>
+        <button id="savePracticeSessionBtn" class="control-btn">Save Session</button>
+    </div>
+</div>

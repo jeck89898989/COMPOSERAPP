@@ -1,0 +1,287 @@
+<h2>Create New Progression</h2>
+<details class="help-section">
+    <summary>How to Use the Composer</summary>
+    <div class="help-guide">
+        <h4>Purpose</h4>
+        <p>The <strong>Compose</strong> tab is your digital scratchpad and detailed composition canvas. Use it to quickly capture new musical ideas or to flesh out every detail of a chord progression.</p>
+        
+        <h4>Sections Explained</h4>
+        <ul>
+            <li><strong>Basic Information:</strong> Core musical DNA. The <strong>Key, Tempo, and Meter</strong> set the foundation. The <strong>Effect Group</strong> helps categorize the main harmonic flavor you're exploring (e.g., "Modal Color" for borrowed chords).</li>
+            <li><strong>Guitar Setup:</strong> Define how the piece is played. Specify non-standard <strong>Tunings</strong> or <strong>Capo</strong> positions here.</li>
+            <li><strong>Harmonic Content:</strong> The heart of your progression. Enter the <strong>Roman Numeral Progression</strong> to analyze the harmony, and the specific <strong>Chord Progression</strong> to play. Use the <strong>+ Add Chord</strong> and <strong>- Remove</strong> buttons to adjust the length.</li>
+            <li><strong>Guitar Technique:</strong> Describe the performance. Note which <strong>CAGED shapes</strong> you're using, and specify any <strong>Strumming or Fingerstyle Patterns</strong>.</li>
+            <li><strong>Organization & Practice:</strong> Track your progress. Set a <strong>Practice Status</strong> to monitor its development. The <strong>Next Review Date</strong> field automatically suggests a future date to revisit this piece, integrating it with the Memorization system.</li>
+        </ul>
+        
+        <h4>Why Metadata Matters</h4>
+        <p>The more detail you add here, the easier it will be to find, filter, and practice your ideas in the <strong>Library</strong>. A well-documented idea is an idea you're more likely to finish!</p>
+    </div>
+</details>
+<div class="compose-form">
+    <!-- Basic Info Section -->
+    <div class="form-section">
+        <h3>Basic Information</h3>
+        <div class="form-group">
+            <label>Title:</label>
+            <input type="text" id="progressionTitle" placeholder="Enter progression name">
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>Key:</label>
+                <select id="progressionKey">
+                    <option value="C">C Major</option>
+                    <option value="G">G Major</option>
+                    <option value="D">D Major</option>
+                    <option value="A">A Major</option>
+                    <option value="E">E Major</option>
+                    <option value="F">F Major</option>
+                    <option value="Bb">Bb Major</option>
+                    <option value="Am">A Minor</option>
+                    <option value="Em">E Minor</option>
+                    <option value="Dm">D Minor</option>
+                    <option value="Gm">G Minor</option>
+                    <option value="Cm">C Minor</option>
+                    <option value="Fm">F Minor</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Mode:</label>
+                <select id="progressionMode">
+                    <option value="Major">Major</option>
+                    <option value="Minor">Minor</option>
+                    <option value="Dorian">Dorian</option>
+                    <option value="Mixolydian">Mixolydian</option>
+                    <option value="Lydian">Lydian</option>
+                    <option value="Phrygian">Phrygian</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Tempo:</label>
+                <input type="number" id="progressionTempo" value="120" min="60" max="200">
+            </div>
+            
+            <div class="form-group">
+                <label>Time Signature:</label>
+                <select id="timeSignature">
+                    <option value="4/4">4/4</option>
+                    <option value="3/4">3/4</option>
+                    <option value="6/8">6/8</option>
+                    <option value="2/4">2/4</option>
+                    <option value="7/8">7/8</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Feel:</label>
+                <select id="progressionFeel">
+                    <option value="Straight">Straight</option>
+                    <option value="Swing">Swing</option>
+                    <option value="Shuffle">Shuffle</option>
+                    <option value="Latin">Latin</option>
+                    <option value="Reggae">Reggae</option>
+                    <option value="Ballad">Ballad</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Effect Group:</label>
+                <select id="effectGroup">
+                    <option value="Basic">Basic</option>
+                    <option value="Modal Color">Modal Color</option>
+                    <option value="Voice Leading">Voice Leading</option>
+                    <option value="Strengthened Dominance">Strengthened Dominance</option>
+                    <option value="Cycle of 5ths">Cycle of 5ths</option>
+                    <option value="Chromatic Mediants">Chromatic Mediants</option>
+                    <option value="Borrowed Chords">Borrowed Chords</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Difficulty:</label>
+                <select id="progressionDifficulty">
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                    <option value="Expert">Expert</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guitar Setup Section -->
+    <div class="form-section">
+        <h3>Guitar Setup</h3>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Tuning:</label>
+                <select id="progressionTuning">
+                    <option value="Standard">Standard (EADGBE)</option>
+                    <option value="Drop D">Drop D (DADGBE)</option>
+                    <option value="Drop C">Drop C (CGCFAD)</option>
+                    <option value="DADGAD">DADGAD</option>
+                    <option value="Open G">Open G (DGDGBD)</option>
+                    <option value="Open D">Open D (DADF#AD)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Capo:</label>
+                <select id="progressionCapo">
+                    <option value="None">No Capo</option>
+                    <option value="1st">1st Fret</option>
+                    <option value="2nd">2nd Fret</option>
+                    <option value="3rd">3rd Fret</option>
+                    <option value="4th">4th Fret</option>
+                    <option value="5th">5th Fret</option>
+                    <option value="7th">7th Fret</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Fret Positions:</label>
+                <select id="fretPositions">
+                    <option value="Open">Open Position (0-3)</option>
+                    <option value="Mid-neck">Mid-neck (4-8)</option>
+                    <option value="High">High Register (9+)</option>
+                    <option value="Mixed">Mixed Positions</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Harmonic Content Section -->
+    <div class="form-section">
+        <h3>Harmonic Content</h3>
+        <div class="form-group">
+            <label>Roman Numeral Progression:</label>
+            <input type="text" id="romanProgression" placeholder="I-vi-IV-V" maxlength="50">
+        </div>
+
+        <div class="chord-builder">
+            <label>Chord Progression:</label>
+            <div class="chord-input-container">
+                <div class="chord-inputs" id="chordInputs">
+                    <input type="text" class="chord-input" placeholder="Chord 1" maxlength="10">
+                    <input type="text" class="chord-input" placeholder="Chord 2" maxlength="10">
+                    <input type="text" class="chord-input" placeholder="Chord 3" maxlength="10">
+                    <input type="text" class="chord-input" placeholder="Chord 4" maxlength="10">
+                </div>
+                <div class="chord-controls">
+                    <button type="button" id="addChordBtn">+ Add Chord</button>
+                    <button type="button" id="removeChordBtn">- Remove</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Form:</label>
+                <select id="progressionForm">
+                    <option value="AABA">AABA</option>
+                    <option value="AAAA">AAAA</option>
+                    <option value="ABAB">ABAB</option>
+                    <option value="Verse-Chorus">Verse-Chorus</option>
+                    <option value="12-bar Blues">12-bar Blues</option>
+                    <option value="Custom">Custom</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Cadences Used:</label>
+                <input type="text" id="cadencesUsed" placeholder="Authentic, Plagal, etc.">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Borrowed/Altered Chords:</label>
+            <input type="text" id="borrowedChords" placeholder="bVII, iv in major, etc.">
+        </div>
+
+        <div class="form-group">
+            <label>Substitutions:</label>
+            <input type="text" id="substitutions" placeholder="Tritone subs, etc.">
+        </div>
+    </div>
+
+    <!-- Guitar Technique Section -->
+    <div class="form-section">
+        <h3>Guitar Technique</h3>
+        <div class="form-group">
+            <label>CAGED Shapes Used:</label>
+            <div class="checkbox-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" class="caged-shape" value="C"> C Shape
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" class="caged-shape" value="A"> A Shape
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" class="caged-shape" value="G"> G Shape
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" class="caged-shape" value="E"> E Shape
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" class="caged-shape" value="D"> D Shape
+                </label>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Strum Pattern:</label>
+                <input type="text" id="strumPattern" placeholder="D-D-U-U-D-U">
+            </div>
+
+            <div class="form-group">
+                <label>Fingerstyle Pattern:</label>
+                <input type="text" id="fingerstylePattern" placeholder="P-I-M-A pattern">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Riff/Hook Description:</label>
+            <textarea id="riffDescription" placeholder="Describe the main riff or hook..." rows="2"></textarea>
+        </div>
+    </div>
+
+    <!-- Organization Section -->
+    <div class="form-section">
+        <h3>Organization & Practice</h3>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Practice Status:</label>
+                <select id="practiceStatus">
+                    <option value="Not started">Not Started</option>
+                    <option value="Learning">Learning</option>
+                    <option value="Practicing">Practicing</option>
+                    <option value="Refining">Refining</option>
+                    <option value="Performance ready">Performance Ready</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Next Review Date:</label>
+                <input type="date" id="nextReview">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Tags (comma separated):</label>
+            <input type="text" id="progressionTags" placeholder="jazz, ballad, practice, fingerpicking">
+        </div>
+
+        <div class="form-group">
+            <label>Notes:</label>
+            <textarea id="progressionNotes" placeholder="Add notes about this progression..."></textarea>
+        </div>
+    </div>
+
+    <button type="button" id="saveProgressionBtn" class="primary-btn">Save Progression</button>
+</div>

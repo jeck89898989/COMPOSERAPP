@@ -1,0 +1,195 @@
+<div class="memorization-header">
+    <h2>Memorization Protocol</h2>
+    <div class="memorization-stats">
+        <div class="stat-card">
+            <h4>Due Today</h4>
+            <span class="stat-number" id="dueToday">0</span>
+        </div>
+        <div class="stat-card">
+            <h4>This Week</h4>
+            <span class="stat-number" id="dueThisWeek">0</span>
+        </div>
+        <div class="stat-card">
+            <h4>Fully Memorized</h4>
+            <span class="stat-number" id="fullyMemorized">0</span>
+        </div>
+    </div>
+</div>
+
+<details class="help-section">
+    <summary>How to Use the Memorization Protocol</summary>
+    <div class="help-guide">
+        <h4>Purpose</h4>
+        <p>This section implements a <strong>Spaced Repetition System (SRS)</strong> to help you commit your music to long-term memory. It's based on testing yourself on four different types of musical memory and scheduling future reviews based on your performance.</p>
+        
+        <h4>Dashboard & Tabs</h4>
+        <ul>
+            <li><strong>Stats:</strong> See at a glance how many reviews are due today, this week, and how many pieces are fully memorized.</li>
+            <li><strong>Today's Reviews:</strong> This is your daily to-do list. Any piece with a memory type due for review will appear here.</li>
+            <li><strong>Schedule:</strong> A calendar view of all upcoming reviews for all your pieces.</li>
+            <li><strong>Protocols:</strong> An in-depth guide explaining the theory behind the four memory types. Use this as a reference.</li>
+        </ul>
+
+        <h4>How to Conduct a Review</h4>
+        <ol>
+            <li>Click <strong>Start Review</strong> on a progression in the "Today's Reviews" list.</li>
+            <li>The review modal will appear. For each of the four memory types, test yourself based on the prompt (e.g., "Can you speak the form map?").</li>
+            <li>Honestly assess your performance:
+                <ul>
+                    <li><strong>✓ Correct:</strong> You recalled it easily and accurately.</li>
+                    <li><strong>? Needed Prompt:</strong> You hesitated or needed a small hint to remember.</li>
+                    <li><strong>✗ Failed:</strong> You couldn't recall it or were significantly incorrect.</li>
+                </ul>
+            </li>
+            <li>Fill out the <strong>Memorization Checklist</strong> as you perform the tasks.</li>
+            <li>Add any relevant notes about the session, then click <strong>Complete Review</strong>.</li>
+        </ol>
+
+        <h4>The Magic of Spaced Repetition</h4>
+        <p>Based on your ratings, the system will automatically calculate the optimal date for your next review. Correct answers push the next review further into the future, while incorrect answers bring it closer. This ensures you practice what you're weakest at, making your memory training highly efficient.</p>
+    </div>
+</details>
+
+<div class="memorization-tabs">
+    <button class="memorization-tab-btn active" data-tab="review">Today's Reviews</button>
+    <button class="memorization-tab-btn" data-tab="schedule">Schedule</button>
+    <button class="memorization-tab-btn" data-tab="protocols">Protocols</button>
+</div>
+
+<!-- Today's Reviews Tab -->
+<div class="memorization-content active" id="review">
+    <div id="reviewQueue" class="review-queue">
+        <p>No progressions due for review today.</p>
+    </div>
+</div>
+
+<!-- Schedule Tab -->
+<div class="memorization-content" id="schedule">
+    <div class="schedule-container">
+        <h3>Upcoming Reviews</h3>
+        <div id="scheduleList" class="schedule-list"></div>
+    </div>
+</div>
+
+<!-- Protocols Tab -->
+<div class="memorization-content" id="protocols">
+    <div class="protocol-guide">
+        <div class="protocol-section">
+            <h3>1. Structural Memory (Form)</h3>
+            <ul>
+                <li>Speak the map: "Verse (I–iv–I), Pre (ii–V), Chorus (backdoor)"</li>
+                <li>Reduce each section to a two-event story</li>
+                <li>Example: "borrowed iv sorrow → backdoor home"</li>
+            </ul>
+        </div>
+        
+        <div class="protocol-section">
+            <h3>2. Theoretical Memory (Numbers)</h3>
+            <ul>
+                <li>Roman numerals first</li>
+                <li>Rehearse the same form in at least three keys</li>
+                <li>Use Nashville numbers for transposition</li>
+            </ul>
+        </div>
+        
+        <div class="protocol-section">
+            <h3>3. Motor Memory (Fingerings)</h3>
+            <ul>
+                <li>Fix one primary and one alternate voicing set per section</li>
+                <li>Avoid uncontrolled variations while encoding</li>
+                <li>Anchor with guide-tone pairs (3rds & 7ths) in inner voices</li>
+            </ul>
+        </div>
+        
+        <div class="protocol-section">
+            <h3>4. Aural Memory (Hooks & Targets)</h3>
+            <ul>
+                <li>Sing the 3rd of each arrival chord before playing it</li>
+                <li>End every session by playing cadences without rhythm</li>
+                <li>Reinforce tonal landmarks through arrivals</li>
+            </ul>
+        </div>
+        
+        <div class="protocol-section">
+            <h3>Spaced Repetition Schedule</h3>
+            <ul>
+                <li>Initial reviews: 1, 3, 7, 14, and 30 days after creation</li>
+                <li>Mark each attempt: Retrieved Correctly / Needs Prompt / Failed</li>
+                <li>System automatically adjusts next review based on performance</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Review Modal -->
+<div id="reviewModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="reviewProgressionTitle"></h3>
+            <button class="close-modal" onclick="memorizationManager.closeReviewModal()">&times;</button>
+        </div>
+        
+        <div class="memorization-checklist-container">
+            <h4>Memorization Checklist</h4>
+            <ul id="memorizationChecklist" class="checklist">
+                <li><input type="checkbox" data-check="speak-form"> Speak the form</li>
+                <li><input type="checkbox" data-check="numerals"> Numerals in 3 keys</li>
+                <li><input type="checkbox" data-check="guide-tones"> Guide-tones identified</li>
+                <li><input type="checkbox" data-check="cadences-sung"> Cadences sung unaccompanied</li>
+                <li><input type="checkbox" data-check="schedule-review" disabled> Scheduled next review</li>
+            </ul>
+        </div>
+        
+        <div class="memory-types-review">
+            <div class="memory-type-card">
+                <h4>1. Structural Memory</h4>
+                <p>Can you speak the form map?</p>
+                <div class="performance-buttons">
+                    <button class="perf-btn success" onclick="memorizationManager.recordPerformance('structural', 'correct')">✓ Correct</button>
+                    <button class="perf-btn warning" onclick="memorizationManager.recordPerformance('structural', 'prompt')">? Needed Prompt</button>
+                    <button class="perf-btn danger" onclick="memorizationManager.recordPerformance('structural', 'failed')">✗ Failed</button>
+                </div>
+            </div>
+            
+            <div class="memory-type-card">
+                <h4>2. Theoretical Memory</h4>
+                <p>Can you play this in 3 different keys using Roman numerals?</p>
+                <div class="performance-buttons">
+                    <button class="perf-btn success" onclick="memorizationManager.recordPerformance('theoretical', 'correct')">✓ Correct</button>
+                    <button class="perf-btn warning" onclick="memorizationManager.recordPerformance('theoretical', 'prompt')">? Needed Prompt</button>
+                    <button class="perf-btn danger" onclick="memorizationManager.recordPerformance('theoretical', 'failed')">✗ Failed</button>
+                </div>
+            </div>
+            
+            <div class="memory-type-card">
+                <h4>3. Motor Memory</h4>
+                <p>Can you play primary and alternate voicings smoothly?</p>
+                <div class="performance-buttons">
+                    <button class="perf-btn success" onclick="memorizationManager.recordPerformance('motor', 'correct')">✓ Correct</button>
+                    <button class="perf-btn warning" onclick="memorizationManager.recordPerformance('motor', 'prompt')">? Needed Prompt</button>
+                    <button class="perf-btn danger" onclick="memorizationManager.recordPerformance('motor', 'failed')">✗ Failed</button>
+                </div>
+            </div>
+            
+            <div class="memory-type-card">
+                <h4>4. Aural Memory</h4>
+                <p>Can you sing the 3rd of each arrival chord before playing?</p>
+                <div class="performance-buttons">
+                    <button class="perf-btn success" onclick="memorizationManager.recordPerformance('aural', 'correct')">✓ Correct</button>
+                    <button class="perf-btn warning" onclick="memorizationManager.recordPerformance('aural', 'prompt')">? Needed Prompt</button>
+                    <button class="perf-btn danger" onclick="memorizationManager.recordPerformance('aural', 'failed')">✗ Failed</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="review-notes">
+            <label>Review Notes:</label>
+            <textarea id="reviewNotes" placeholder="Add notes about this review session..."></textarea>
+        </div>
+        
+        <div class="modal-actions">
+            <button class="control-btn" onclick="memorizationManager.completeReview()">Complete Review</button>
+            <button class="control-btn" onclick="memorizationManager.closeReviewModal()">Cancel</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,277 @@
+<div class="workflow-container">
+    <div class="workflow-main">
+        <details class="help-section">
+            <summary>How to Use the Composition Workflow</summary>
+            <div class="help-guide">
+                <h4>Purpose</h4>
+                <p>The <strong>Workflow</strong> tab provides a structured, five-step process to guide you from a raw idea to a well-defined composition. It encourages deliberate creative choices and ensures you consider harmony, form, and guitar-specific voicings.</p>
+                
+                <h4>The 5 Steps</h4>
+                <ol>
+                    <li><strong>Define Constraints:</strong> This is your creative sandbox. By setting a Key, Meter, Mood, and a primary <strong>Effect to Explore</strong> (like "Modal Color" or "Secondary Dominants"), you give your exploration focus.</li>
+                    <li><strong>Draft the Progression:</strong> Create the core musical hook. Translate your Roman Numeral idea into actual chords and sketch out a simple melodic hook that targets the 3rds of the chords.</li>
+                    <li><strong>Expand to 8-16 bars:</strong> Build a full section. Add a contrasting part, decide on your <strong>Cadential Plan</strong> (how the section resolves), and use a <strong>Development Device</strong> to add interest.</li>
+                    <li><strong>Voicing & Guitar Treatment:</strong> Think like a guitarist. Plan which <strong>Register</strong> and <strong>CAGED Shapes</strong> you'll use. Define the right-hand texture (strumming, fingerpicking, etc.).</li>
+                    <li><strong>Create Materials:</strong> Prepare for practice. Write out a simple <strong>Lead Sheet</strong>, make notes for a scratch recording, and give your new piece a title.</li>
+                </ol>
+                
+                <h4>Composition Checklist</h4>
+                <p>The checklist on the right automatically tracks your progress. As you fill in key fields in each step, the corresponding checklist item will be marked as complete. This provides a quick visual reference for how complete your composition is.</p>
+            </div>
+        </details>
+        <div class="workflow-header">
+            <h2>Composition Workflow</h2>
+            <div class="workflow-progress">
+                <div class="step-indicator">
+                    <div class="step active" data-step="1">1. Constraints</div>
+                    <div class="step" data-step="2">2. Draft</div>
+                    <div class="step" data-step="3">3. Expand</div>
+                    <div class="step" data-step="4">4. Voicing</div>
+                    <div class="step" data-step="5">5. Materials</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 1: Define Constraints -->
+        <div class="workflow-step active" id="step-1">
+            <h3>Step 1: Define Constraints</h3>
+            <div class="workflow-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Key:</label>
+                        <select id="workflowKey">
+                            <option value="C">C Major</option>
+                            <option value="G">G Major</option>
+                            <option value="D">D Major</option>
+                            <option value="A">A Major</option>
+                            <option value="E">E Major</option>
+                            <option value="F">F Major</option>
+                            <option value="Am">A Minor</option>
+                            <option value="Em">E Minor</option>
+                            <option value="Dm">D Minor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Meter:</label>
+                        <select id="workflowMeter">
+                            <option value="4/4">4/4</option>
+                            <option value="3/4">3/4</option>
+                            <option value="6/8">6/8</option>
+                            <option value="2/4">2/4</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tempo (BPM):</label>
+                        <input type="number" id="workflowTempo" value="120" min="60" max="200">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tuning/Capo:</label>
+                        <select id="workflowTuning">
+                            <option value="standard">Standard Tuning</option>
+                            <option value="capo-1">Capo 1st</option>
+                            <option value="capo-2">Capo 2nd</option>
+                            <option value="capo-3">Capo 3rd</option>
+                            <option value="capo-4">Capo 4th</option>
+                            <option value="capo-5">Capo 5th</option>
+                            <option value="drop-d">Drop D</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mood:</label>
+                        <select id="workflowMood">
+                            <option value="bright">Bright</option>
+                            <option value="melancholy">Melancholy</option>
+                            <option value="mysterious">Mysterious</option>
+                            <option value="driving">Driving</option>
+                            <option value="peaceful">Peaceful</option>
+                            <option value="intense">Intense</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Primary Effect to Explore:</label>
+                    <select id="workflowEffect">
+                        <option value="modal-color">Modal Color (minor iv)</option>
+                        <option value="voice-leading">Smooth Voice-Leading (passing °7)</option>
+                        <option value="strengthened-dominance">Strengthened Dominance (V7alt)</option>
+                        <option value="cycle-of-fifths">Cycle of 5ths</option>
+                        <option value="chromatic-mediants">Chromatic Mediants</option>
+                        <option value="borrowed-chords">Borrowed Chords (bVI/bVII)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Core Loop (1-2 bars in Roman numerals):</label>
+                    <input type="text" id="workflowCoreLoop" placeholder="I–iv–I–V" maxlength="50">
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Draft the Progression -->
+        <div class="workflow-step" id="step-2">
+            <h3>Step 2: Draft the Progression</h3>
+            <div class="workflow-form">
+                <div class="form-group">
+                    <label>Harmonized Core Loop (chord names):</label>
+                    <div class="chord-inputs-workflow" id="coreLoopChords">
+                        <input type="text" class="chord-input" placeholder="Chord 1" maxlength="10">
+                        <input type="text" class="chord-input" placeholder="Chord 2" maxlength="10">
+                        <input type="text" class="chord-input" placeholder="Chord 3" maxlength="10">
+                        <input type="text" class="chord-input" placeholder="Chord 4" maxlength="10">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Voice-Leading Notes:</label>
+                    <textarea id="voiceLeadingNotes" placeholder="Describe common tones and semitone motion between chords..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Hook (2-4 notes targeting chord 3rds):</label>
+                    <input type="text" id="hookNotes" placeholder="e.g., E-F-G-E" maxlength="30">
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Expand to 8-16 bars -->
+        <div class="workflow-step" id="step-3">
+            <h3>Step 3: Expand to 8-16 bars</h3>
+            <div class="workflow-form">
+                <div class="form-group">
+                    <label>Contrasting Section (pre-chorus/bridge):</label>
+                    <div class="chord-inputs-workflow" id="contrastingSection">
+                        <input type="text" class="chord-input" placeholder="Chord 1" maxlength="10">
+                        <input type="text" class="chord-input" placeholder="Chord 2" maxlength="10">
+                        <input type="text" class="chord-input" placeholder="Chord 3" maxlength="10">
+                        <input type="text" class="chord-input" placeholder="Chord 4" maxlength="10">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Cadential Plan:</label>
+                    <select id="cadentialPlan">
+                        <option value="authentic">Authentic (V–I)</option>
+                        <option value="plagal">Plagal (IV–I / iv–I)</option>
+                        <option value="backdoor">Backdoor (ivm7–♭VII7–I)</option>
+                        <option value="deceptive">Deceptive (V–vi)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Development Device:</label>
+                    <select id="developmentDevice">
+                        <option value="secondary-dominants">Secondary Dominants</option>
+                        <option value="chromatic-mediants">Chromatic Mediants</option>
+                        <option value="borrowed-chords">Borrowed bVI/bVII</option>
+                        <option value="passing-dim">Passing Dim Chord (#iv°7 → V)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Full Progression (8-16 bars):</label>
+                    <textarea id="fullProgression" placeholder="Write out the complete chord progression..." rows="4"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: Voicing & Guitar Treatment -->
+        <div class="workflow-step" id="step-4">
+            <h3>Step 4: Voicing & Guitar Treatment</h3>
+            <div class="workflow-form">
+                <div class="form-group">
+                    <label>Register Plan:</label>
+                    <select id="registerPlan">
+                        <option value="open">Open Position (frets 0-3)</option>
+                        <option value="mid-neck">Mid-neck (frets 4-8)</option>
+                        <option value="high">High Register (frets 9+)</option>
+                        <option value="mixed">Mixed Positions</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>CAGED Shapes Used:</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="caged-shape" value="C"> C Shape
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="caged-shape" value="A"> A Shape
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="caged-shape" value="G"> G Shape
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="caged-shape" value="E"> E Shape
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="caged-shape" value="D"> D Shape
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Right-hand Texture:</label>
+                    <select id="rightHandTexture">
+                        <option value="strum">Strumming</option>
+                        <option value="comping">Comping Shells (3-7)</option>
+                        <option value="arpeggios">PIMA Arpeggios</option>
+                        <option value="fingerpicking">Fingerpicking Pattern</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Voicing Notes:</label>
+                    <textarea id="voicingNotes" placeholder="Describe specific voicings, positions, and techniques..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5: Create Materials -->
+        <div class="workflow-step" id="step-5">
+            <h3>Step 5: Create Materials</h3>
+            <div class="workflow-form">
+                <div class="form-group">
+                    <label>Lead Sheet (Roman numerals + chord names):</label>
+                    <textarea id="leadSheet" placeholder="Create your lead sheet notation..." rows="6"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Recording Notes:</label>
+                    <textarea id="recordingNotes" placeholder="Notes for click track and scratch recording..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Tab/Fretboard Map:</label>
+                    <textarea id="tabNotes" placeholder="Annotated tab or fretboard positions for special grips..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Piece Title:</label>
+                    <input type="text" id="workflowTitle" placeholder="Give your composition a name">
+                </div>
+            </div>
+        </div>
+
+        <div class="workflow-controls">
+            <button id="prevStepBtn" class="control-btn" disabled>← Previous</button>
+            <button id="nextStepBtn" class="control-btn">Next →</button>
+            <button id="saveWorkflowBtn" class="primary-btn" style="display: none;">Save Composition</button>
+        </div>
+    </div>
+    <div class="workflow-sidebar">
+        <h3>Composition Checklist</h3>
+        <ul id="compositionChecklist" class="checklist">
+            <li data-check="effect"><input type="checkbox" disabled> Effect chosen</li>
+            <li data-check="core-loop"><input type="checkbox" disabled> Core loop in numerals</li>
+            <li data-check="cadence"><input type="checkbox" disabled> Cadence type decided</li>
+            <li data-check="development"><input type="checkbox" disabled> One development device added</li>
+            <li data-check="voicing"><input type="checkbox" disabled> Two voicing sets chosen</li>
+            <li data-check="hook"><input type="checkbox" disabled> Hook targets 3rds</li>
+            <li data-check="recording"><input type="checkbox" disabled> Scratch recording saved</li>
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,53 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chord Progression Composer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cal+Sans:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="nav">
+        <h1>Chord Composer</h1>
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="compose">Compose</button>
+            <button class="tab-btn" data-tab="workflow">Workflow</button>
+            <button class="tab-btn" data-tab="library">Library</button>
+            <button class="tab-btn" data-tab="practice">Practice</button>
+            <button class="tab-btn" data-tab="memorization">Memorization</button>
+            <button class="tab-btn" data-tab="progress">Progress</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Tab content sections will be loaded dynamically -->
+        <section id="compose" class="tab-content active"></section>
+        <section id="workflow" class="tab-content"></section>
+        <section id="library" class="tab-content"></section>
+        <section id="practice" class="tab-content"></section>
+        <section id="memorization" class="tab-content"></section>
+        <section id="progress" class="tab-content"></section>
+    </main>
+
+    <div class="metronome" id="metronome">
+        <div class="beat-indicator" id="beatIndicator"></div>
+    </div>
+
+    <!-- Load template manager first -->
+    <script src="TemplateManager.js"></script>
+    <!-- Load all the manager modules before the main script -->
+    <script src="storage.js"></script>
+    <script src="metronome.js"></script>
+    <script src="TabManager.js"></script>
+    <script src="ComposeManager.js"></script>
+    <script src="LibraryManager.js"></script>
+    <script src="PracticeManager.js"></script>
+    <script src="WorkflowManager.js"></script>
+    <script src="MemorizationManager.js"></script>
+    <script src="ProgressManager.js"></script>
+    <script src="script.js"></script>
+
+    <!-- Modal placeholder -->
+    <div id="modal-container"></div>
+</body>
+</html>
